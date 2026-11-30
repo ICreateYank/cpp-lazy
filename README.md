@@ -127,13 +127,6 @@ int main() {
   lz::copied<non_lz_iterable>::holds_reference; // false
   // Or use the helper function:
   copied = lz::as_copied(non_lz); // Holds a copy of non_lz = cheap to copy
-
-  // Also owned is supported:
-  auto mapped = lz::map(std::move(vec), [](int i) { return i + 1; });
-  // vec will now be empty. If you're planning to re-use mapped, make sure to use std::move:
-  auto filtered = lz::filter(std::move(mapped), [](int i) { return i % 2 == 0; }); // moves the internal vector
-  // auto filtered = lz::filter(mapped, [](int i) { return i % 2 == 0; }); // COPIES the internal vector!
-  // mapped will now be empty
 }
 ```
 
