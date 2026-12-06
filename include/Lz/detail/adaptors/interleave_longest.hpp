@@ -4,6 +4,7 @@
 #define LZ_INTERLEAVE_LONGEST_ADAPTOR_HPP
 
 #include <Lz/detail/iterables/interleave_longest.hpp>
+#include <Lz/detail/traits/remove_ref.hpp>
 
 namespace lz {
 namespace detail {
@@ -11,9 +12,10 @@ namespace detail {
 struct interleave_longest_adaptor {
     using adaptor = interleave_longest_adaptor;
 
+    // TODO: docs
     template<class... Iterables>
-    constexpr auto operator()(Iterables&&... iterables) const {
-        return interleave_longest_iterable<std::decay_t<Iterables>...>{ std::forward<Iterables>(iterables)... };
+    constexpr interleave_longest_iterable<remove_ref_t<Iterables>...> operator()(Iterables&&... iterables) const {
+        return { std::forward<Iterables>(iterables)... };
     }
 };
 
