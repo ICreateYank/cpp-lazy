@@ -50,6 +50,10 @@ struct iterator<Derived, Reference, Pointer, DifferenceType, std::input_iterator
         return static_cast<const Derived&>(*this).arrow();
     }
 
+    LZ_NODISCARD constexpr Pointer operator->() {
+        return static_cast<const Derived&>(*this).arrow();
+    }
+
     LZ_NODISCARD constexpr bool operator==(const sentinel& s) const {
         return static_cast<const Derived&>(*this).eq(s);
     }

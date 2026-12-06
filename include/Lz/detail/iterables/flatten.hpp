@@ -118,7 +118,7 @@ public:
 #endif
 
     template<class I>
-    explicit LZ_CONSTEXPR_CXX_14 flatten_iterable(I&& iterable) : _iterable{ std::forward<I>(iterable) } {
+    explicit constexpr flatten_iterable(I&& iterable) : _iterable{ std::forward<I>(iterable) } {
     }
 
 #ifdef LZ_HAS_CONCEPTS

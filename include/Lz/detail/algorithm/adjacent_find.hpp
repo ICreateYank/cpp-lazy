@@ -34,7 +34,7 @@ constexpr Iterator adjacent_find(Iterator begin, S end, BinaryPredicate binary_p
                 return begin;
             }
         }
-        return next;
+        return { next };
     }
 }
 

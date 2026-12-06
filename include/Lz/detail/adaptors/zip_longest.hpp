@@ -50,7 +50,7 @@ struct zip_longest_adaptor {
      **/
     template<class... Iterables>
     LZ_NODISCARD LZ_CONSTEXPR_CXX_14 zip_longest_iterable<remove_ref_t<Iterables>...> operator()(Iterables&&... iterables) const {
-        return { std::forward<Iterables>(iterables)... };
+        return zip_longest_iterable<remove_ref_t<Iterables>...>{ std::forward<Iterables>(iterables)... };
     }
 };
 } // namespace detail

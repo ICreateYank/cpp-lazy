@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.14)
 
 project(LazyTests LANGUAGES CXX)
 
-set(CPP_LAZY_DOCTEST_VERSION "2.5.2")
+set(CPP_LAZY_DOCTEST_VERSION "2.5.3")
 Include(FetchContent)
 FetchContent_Declare(doctest 
 	URL https://github.com/doctest/doctest/archive/refs/tags/v${CPP_LAZY_DOCTEST_VERSION}.tar.gz
@@ -53,6 +53,7 @@ add_executable(tests
 	init.cpp
 	interleave.cpp
 	intersection.cpp
+	istream_lines.cpp
 	iter_tools.cpp
 	iterator.cpp
 	join_where.cpp
@@ -83,12 +84,17 @@ target_link_libraries(tests
 		cpp-lazy-ut-helper::cpp-lazy-ut-helper
 		doctest::doctest
 )
-add_test(NAME tests	COMMAND $<TARGET_FILE:tests>)
+
+list(APPEND CMAKE_MODULE_PATH ${doctest_SOURCE_DIR}/scripts/cmake)
+include(doctest)
+doctest_discover_tests(tests)
+
+target_compile_definitions(tests PRIVATE CPP_LAZY_TESTS_DIR="${CMAKE_CURRENT_LIST_DIR}")
 target_compile_options(tests
 	PRIVATE
 		$<$<CXX_COMPILER_ID:MSVC>:/W4 /permissive- /WX /diagnostics:caret>
 		# -Wmismatched-tags causes internal compiler error for GCC. This in combination with #include <fstream> and #include <sstream> in pch
 		$<$<CXX_COMPILER_ID:GNU>:-Wpedantic -Wextra -Wall -Werror -Wshadow -Wconversion -Wcast-qual -Wcomma-subscript -Wctor-dtor-privacy -Wdeprecated-copy-dtor -Wdouble-promotion -Wduplicated-branches -Wduplicated-cond -Wenum-conversion -Wextra-semi -Wfloat-equal -Wformat-overflow=2 -Wformat-signedness -Wformat=2 -Wlogical-op -Wmultichar -Wnon-virtual-dtor -Woverloaded-virtual -Wpointer-arith -Wrange-loop-construct -Wrestrict -Wstrict-null-sentinel -Wsuggest-attribute=format -Wsuggest-attribute=malloc -Wuninitialized -Wvla -Wvolatile -Wwrite-strings -Wunused-result -Wunused-but-set-variable -Wmissing-declarations -Winvalid-pch -Weffc++ -Wdisabled-optimization -Wsign-conversion -Wcast-align -Wmissing-include-dirs -Wswitch-default -Wredundant-decls -Wundef -Wold-style-cast -Wstrict-overflow=2 -Wsuggest-override -Wtrampolines -Wzero-as-null-pointer-constant -Wuseless-cast -Wvector-operation-performance -Walloca -Wduplicated-branches -Wcast-align=strict>
 
-		$<$<CXX_COMPILER_ID:Clang,AppleClang>:-Wpedantic -Wextra -Wall -Werror -pedantic -pedantic-errors -Weverything -Wno-c++98-compat -Wno-c++98-compat-pedantic -Wno-c++98-compat-bind-to-temporary-copy -Wno-c++98-compat-local-type-template-args -Wno-unsafe-buffer-usage -Wno-padded -Wno-documentation-unknown-command -Wno-switch-enum -Wno-poison-system-directories>
+		$<$<CXX_COMPILER_ID:Clang,AppleClang>:-Wpedantic -Wextra -Wall -Werror -Weverything -Wno-c++98-compat -Wno-c++98-compat-pedantic -Wno-c++98-compat-bind-to-temporary-copy -Wno-c++98-compat-local-type-template-args -Wno-unsafe-buffer-usage -Wno-padded -Wno-documentation-unknown-command -Wno-switch-enum -Wno-poison-system-directories>
 )

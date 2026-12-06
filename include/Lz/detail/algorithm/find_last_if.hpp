@@ -39,9 +39,9 @@ constexpr iter_t<Iterable> find_last_if(Iterable&& iterable, UnaryPredicate unar
         }
         // Check if current was never updated
         if (it == end && current == detail::begin(iterable) && !unary_predicate(*current)) {
-            return it;
+            return { it };
         }
-        return current;
+        return { current };
     }
 }
 
