@@ -24,7 +24,7 @@ LZ_CONSTEXPR_CXX_14 T accumulate(Iterator begin, S end, T init, UnaryPredicate u
     }
     else {
         for (; begin != end; ++begin) {
-            init = unary_predicate(std::move(init), *begin);
+            init = static_cast<T>(unary_predicate(std::move(init), *begin));
         }
         return init;
     }

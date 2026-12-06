@@ -451,6 +451,8 @@ LZ_INLINE_VAR constexpr detail::iter_decay iter_decay{};
  */
 LZ_INLINE_VAR constexpr detail::pad_adaptor pad{};
 
+// TODO: pad_front
+
 } // End namespace lz
 
 #endif // LZ_ITER_TOOLS_HPP
