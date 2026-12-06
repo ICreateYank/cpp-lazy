@@ -21,8 +21,6 @@ option(CPP_LAZY_USE_STANDALONE "Standalone library without {fmt}" NO)
 option(CPP_LAZY_USE_INSTALLED_FMT "Import {fmt} using find_package" NO)
 option(CPP_LAZY_USE_MODULES "Enable C++20's modules" NO)
 
-set(CPP_LAZY_DEBUG_ASSERTIONS ON)
-
 if (CPP_LAZY_USE_MODULES)
 	message(STATUS "cpp-lazy: using C++20 modules")
 	set(CMAKE_DEBUG_POSTFIX "d")
@@ -46,14 +44,14 @@ if (CPP_LAZY_USE_STANDALONE)
 else()
 	if (CPP_LAZY_USE_INSTALLED_FMT)
 		message(STATUS "cpp-lazy: using external {fmt} library")
-		set(CPP_LAZY_FMT_DEP_VERSION "" CACHE STRING "Version of {fmt} to use")
+		set(CPP_LAZY_FMT_DEP_VERSION "" CACHE STRING "Version of {fmt} to use for cpp-lazy")
 		find_package(fmt ${CPP_LAZY_FMT_DEP_VERSION} REQUIRED CONFIG)
 	else()
 		message(STATUS "cpp-lazy: using bundled {fmt} library")
 		set(FMT_OS YES CACHE INTERNAL "")
 		set(FMT_INSTALL YES CACHE INTERNAL "" FORCE)
 		include(FetchContent)
-		set(CPP_LAZY_FMT_DEP_VERSION 12.1.0 CACHE STRING "Version of {fmt} to use")
+		set(CPP_LAZY_FMT_DEP_VERSION 12.2.1 CACHE STRING "Version of {fmt} to use for cpp-lazy")
 		FetchContent_Declare(fmt 
 			URL https://github.com/fmtlib/fmt/archive/refs/tags/${CPP_LAZY_FMT_DEP_VERSION}.tar.gz 
 			UPDATE_DISCONNECTED YES 
