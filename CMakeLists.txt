@@ -21,14 +21,7 @@ option(CPP_LAZY_USE_STANDALONE "Standalone library without {fmt}" NO)
 option(CPP_LAZY_USE_INSTALLED_FMT "Import {fmt} using find_package" NO)
 option(CPP_LAZY_USE_MODULES "Enable C++20's modules" NO)
 
-if (NOT DEFINED CPP_LAZY_DEBUG_ASSERTIONS)
-    if (CMAKE_BUILD_TYPE STREQUAL "Debug")
-        set(CPP_LAZY_DEBUG_ASSERTIONS ON)
-    else()
-        set(CPP_LAZY_DEBUG_ASSERTIONS OFF)
-    endif()
-endif()
-option(CPP_LAZY_DEBUG_ASSERTIONS "Debug assertions" ${CPP_LAZY_DEBUG_ASSERTIONS})
+set(CPP_LAZY_DEBUG_ASSERTIONS ON)
 
 if (CPP_LAZY_USE_MODULES)
 	message(STATUS "cpp-lazy: using C++20 modules")
@@ -71,7 +64,6 @@ else()
 endif()
 
 message(STATUS "cpp-lazy: standalone version: ${CPP_LAZY_USE_STANDALONE}.")
-message(STATUS "cpp-lazy: debug assertions: ${CPP_LAZY_DEBUG_ASSERTIONS}.")
 
 # ---- Declare library ----
 add_library(cpp-lazy ${CPP_LAZY_LIB_TYPE} "${CPP_LAZY_SOURCE_FILES}")
@@ -91,7 +83,6 @@ target_link_libraries(cpp-lazy ${CPP_LAZY_LINK_VISIBILITY}
 )
 target_compile_definitions(cpp-lazy ${CPP_LAZY_COMPILE_DEFINITIONS_VISIBLITY}
 	$<$<BOOL:${CPP_LAZY_USE_STANDALONE}>:LZ_STANDALONE>
-	$<$<BOOL:${CPP_LAZY_DEBUG_ASSERTIONS}>:LZ_DEBUG_ASSERTIONS>
 )
 
 target_include_directories(cpp-lazy	${cpp-lazy_warning_guard}
@@ -134,9 +125,6 @@ if (CPP_LAZY_INSTALL)
 	set(PC_LIBS_PRIVATE "")
 	if (CPP_LAZY_USE_MODULES)
 		set(PC_LIBS "-lcpp-lazy")
-	endif()
-	if (CPP_LAZY_DEBUG_ASSERTIONS AND IS_GNU_LIKE_COMPILER)
-		set(PC_LIBS_PRIVATE "${PC_LIBS_PRIVATE} -lstdc++_libbacktrace")
 	endif()
 
 	configure_file(
