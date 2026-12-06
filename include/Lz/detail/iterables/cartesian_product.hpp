@@ -58,7 +58,7 @@ class cartesian_product_iterable : public lazy_view {
     template<class Iterable2, size_t... Is>
     static cartesian_product_iterable<remove_ref_t<Iterable2>, Iterables...>
     concat_iterables(Iterable2&& iterable2, cartesian_product_iterable<Iterables...>&& cartesian, index_sequence<Is...>) {
-        return { std::forward<Iterable2>(iterable2), std::move(std::get<Is>(cartesian._iterables))... };
+        return cartesian_product_iterable<remove_ref_t<Iterable2>, Iterables...>{ std::forward<Iterable2>(iterable2), std::move(std::get<Is>(cartesian._iterables))... };
     }
 
     template<class Iterable2, size_t... Is>

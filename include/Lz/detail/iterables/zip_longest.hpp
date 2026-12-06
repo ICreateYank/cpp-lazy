@@ -53,7 +53,7 @@ public:
     template<class Iterable2, size_t... Is>
     static zip_longest_iterable<remove_ref_t<Iterable2>, Iterables...>
     concat_iterables(Iterable2&& iterable2, zip_longest_iterable<Iterables...> zipper, index_sequence<Is...>) {
-        return { std::forward<Iterable2>(iterable2), std::move(std::get<Is>(zipper._iterables))... };
+        return zip_longest_iterable<remove_ref_t<Iterable2>, Iterables...>{ std::forward<Iterable2>(iterable2), std::move(std::get<Is>(zipper._iterables))... };
     }
 
 public:
