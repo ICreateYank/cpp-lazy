@@ -1,6 +1,7 @@
 #pragma once
 
-#include <Lz/detail/compiler_config.hpp>
+#ifndef LZ_DETAIL_PROCS_MIN_MAX_HPP
+#define LZ_DETAIL_PROCS_MIN_MAX_HPP
 
 namespace lz {
 namespace detail {
@@ -37,3 +38,5 @@ constexpr T min_variadic(const T value, const U... values) {
 
 } // namespace detail
 } // namespace lz
+
+#endif // LZ_DETAIL_PROCS_MIN_MAX_HPP
