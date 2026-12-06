@@ -61,7 +61,7 @@ public:
 #endif
 
     template<class... Is>
-    LZ_CONSTEXPR_CXX_14 zip_iterable(Is&&... iterables) : _iterables{ std::forward<Is>(iterables)... } {
+    explicit LZ_CONSTEXPR_CXX_14 zip_iterable(Is&&... iterables) : _iterables{ std::forward<Is>(iterables)... } {
     }
 
 #ifdef LZ_HAS_CONCEPTS

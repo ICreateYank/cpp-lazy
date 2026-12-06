@@ -58,7 +58,7 @@ public:
 
 public:
     template<class... I>
-    LZ_CONSTEXPR_CXX_14 zip_longest_iterable(I&&... iterables) : _iterables{ std::forward<I>(iterables)... } {
+    explicit LZ_CONSTEXPR_CXX_14 zip_longest_iterable(I&&... iterables) : _iterables{ std::forward<I>(iterables)... } {
     }
 
 #ifdef LZ_HAS_CONCEPTS
