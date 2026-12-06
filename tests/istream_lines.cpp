@@ -1,8 +1,8 @@
 #include <Lz/istream_lines.hpp>
 #include <Lz/procs/chain.hpp>
 #include <Lz/procs/to.hpp>
+#include <cpp-lazy-ut-helper/pch.hpp>
 #include <doctest/doctest.h>
-#include <fstream>
 
 TEST_CASE("With sentinels") {
     SUBCASE("Operator++, == and =, non moved") {
