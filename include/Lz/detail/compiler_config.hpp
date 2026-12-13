@@ -5,24 +5,23 @@
 #ifndef LZ_DETAIL_COMPILER_CHECKS_HPP
 #define LZ_DETAIL_COMPILER_CHECKS_HPP
 
-#define LZ_VERSION_MAJOR 9
-#define LZ_VERSION_MINOR 0
-#define LZ_VERSION_PATCH 0
-#define LZ_VERSION ((LZ_VERSION_MAJOR * 10000) + (LZ_VERSION_MINOR * 100) + (LZ_VERSION_PATCH))
-#define LZ_VERSION_STRING "9.0.0"
-
-
-#if defined(__has_include)
-  #define LZ_HAS_INCLUDE(FILE) __has_include(FILE)
-#else
-  #define LZ_HAS_INCLUDE(FILE) 0
-#endif // __has_include
-
-#if defined(__has_cpp_attribute)
-  #define LZ_HAS_ATTRIBUTE(ATTR) __has_cpp_attribute(ATTR)
-#else
-  #define LZ_HAS_ATTRIBUTE(ATTR) 0
-#endif // __has_cpp_attribute
+#ifndef LZ_VERSION_MAJOR
+  #define LZ_VERSION_MAJOR 9
+#endif
+#ifndef LZ_VERSION_MINOR
+  #define LZ_VERSION_MINOR 0
+#endif
+#ifndef LZ_VERSION_PATCH
+  #define LZ_VERSION_PATCH 0
+#endif
+#ifndef LZ_VERSION
+  #define LZ_VERSION ((LZ_VERSION_MAJOR * 10000) + (LZ_VERSION_MINOR * 100) + (LZ_VERSION_PATCH))
+#endif
+#define LZ_DETAIL_STRINGIFY_IMPL(VALUE) #VALUE
+#define LZ_DETAIL_STRINGIFY(VALUE) LZ_DETAIL_STRINGIFY_IMPL(VALUE)
+#ifndef LZ_VERSION_STRING
+  #define LZ_VERSION_STRING LZ_DETAIL_STRINGIFY(LZ_VERSION_MAJOR) "." LZ_DETAIL_STRINGIFY(LZ_VERSION_MINOR) "." LZ_DETAIL_STRINGIFY(LZ_VERSION_PATCH)
+#endif
 
 #if ((__cplusplus >= 201103L) && (__cplusplus < 201402L))
   #define LZ_HAS_CXX_11
@@ -32,13 +31,13 @@
   #define LZ_HAS_CXX_14
 #endif
 
-#if (__cplusplus >= 201300)
+#if __cplusplus >= 201300
   #define LZ_CONSTEXPR_CXX_14 constexpr
 #else
   #define LZ_CONSTEXPR_CXX_14 inline
 #endif // has cxx 14
 
-#if (__cplusplus >= 201703L)
+#if __cplusplus >= 201703L
   #define LZ_HAS_CXX_17
   #define LZ_CONSTEXPR_CXX_17 constexpr
 #else
@@ -46,7 +45,7 @@
 #endif // Has cxx 17
 
 
-#if (__cplusplus >= 202002L)
+#if __cplusplus >= 202002L
   #define LZ_HAS_CXX_20
   #if defined(__cpp_constexpr_dynamic_alloc) && defined(__cpp_lib_constexpr_dynamic_alloc) &&                                      \
       defined(__cpp_lib_constexpr_string) && defined(__cpp_lib_constexpr_vector) && defined(__cpp_lib_constexpr_algorithms)
@@ -58,7 +57,7 @@
   #define LZ_CONSTEXPR_CXX_20 inline
 #endif // Has cxx 20
 
-#if (__cplusplus >= 202300L)
+#if __cplusplus >= 202300L
   #define LZ_HAS_CXX_23
 #endif
 
@@ -74,11 +73,11 @@
   #define LZ_NODISCARD
 #endif // LZ_HAS_ATTRIBUTE(nodiscard)
 
-#if LZ_HAS_INCLUDE(<string_view>) && (defined(LZ_HAS_CXX_17))
+#if LZ_HAS_INCLUDE(<string_view>) && defined(LZ_HAS_CXX_17)
   #define LZ_HAS_STRING_VIEW
 #endif // has string view
 
-#if LZ_HAS_INCLUDE(<concepts>) && (defined(LZ_HAS_CXX_20))
+#if LZ_HAS_INCLUDE(<concepts>) && defined(LZ_HAS_CXX_20)
   #define LZ_HAS_CONCEPTS
 #endif // Have concepts
 

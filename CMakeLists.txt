@@ -82,6 +82,11 @@ target_link_libraries(cpp-lazy ${CPP_LAZY_LINK_VISIBILITY}
 target_compile_definitions(cpp-lazy ${CPP_LAZY_COMPILE_DEFINITIONS_VISIBLITY}
 	$<$<BOOL:${CPP_LAZY_USE_STANDALONE}>:LZ_STANDALONE>
 )
+target_compile_definitions(cpp-lazy ${CPP_LAZY_COMPILE_INCLUDE_VISIBLITY}
+	LZ_VERSION_MAJOR=${PROJECT_VERSION_MAJOR}
+	LZ_VERSION_MINOR=${PROJECT_VERSION_MINOR}
+	LZ_VERSION_PATCH=${PROJECT_VERSION_PATCH}
+)
 
 target_include_directories(cpp-lazy	${cpp-lazy_warning_guard}
 	${CPP_LAZY_COMPILE_INCLUDE_VISIBLITY}

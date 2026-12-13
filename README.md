@@ -183,6 +183,8 @@ The following CMake options are available, all of which are optional:
 - `CPP_LAZY_INSTALL`: Install cpp-lazy targets and config files. Default is `FALSE`.
 - `CPP_LAZY_FMT_DEP_VERSION`: version of `{fmt}` to use. Used if `CPP_LAZY_USE_INSTALLED_FMT` is `TRUE` or `CPP_LAZY_USE_STANDALONE` is `FALSE`. May be empty.
 
+When using the CMake target `cpp-lazy::cpp-lazy`, the version macros `LZ_VERSION_MAJOR`, `LZ_VERSION_MINOR`, `LZ_VERSION_PATCH`, `LZ_VERSION`, and `LZ_VERSION_STRING` are available to your code after including cpp-lazy headers. The values come from the CMake project version.
+
 ### Using `FetchContent`
 The following way is recommended (cpp-lazy version >= 5.0.1). Note that you choose the cpp-lazy-src.zip, and not the source-code.zip/source-code.tar.gz. This prevents you from downloading stuff that you don't need, and thus preventing pollution of the cmake build directory:
 ```cmake
