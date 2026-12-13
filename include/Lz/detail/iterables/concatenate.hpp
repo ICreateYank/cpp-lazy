@@ -25,7 +25,7 @@ class concatenate_iterable : public lazy_view {
     template<class Iterable2, size_t... Is>
     static concatenate_iterable<remove_ref_t<Iterable2>, Iterables...>
     concat_iterables(Iterable2&& iterable2, concatenate_iterable<Iterables...> cat, index_sequence<Is...>) {
-        return { std::forward<Iterable2>(iterable2), std::move(std::get<Is>(cat._iterables))... };
+        return concatenate_iterable<remove_ref_t<Iterable2>, Iterables...>{ std::forward<Iterable2>(iterable2), std::move(std::get<Is>(cat._iterables))... };
     }
 
     using is = make_index_sequence<sizeof...(Iterables)>;
@@ -55,7 +55,7 @@ public:
 #endif
 
     template<class... Is>
-    LZ_CONSTEXPR_CXX_14 concatenate_iterable(Is&&... its) : _iterables{ std::forward<Is>(its)... } {
+    explicit LZ_CONSTEXPR_CXX_14 concatenate_iterable(Is&&... its) : _iterables{ std::forward<Is>(its)... } {
     }
 
 #ifdef LZ_HAS_CONCEPTS

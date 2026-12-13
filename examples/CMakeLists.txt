@@ -33,6 +33,7 @@ set(examples
     inclusive_scan
     interleave
     intersection
+    istream_lines
     iter_tools
     join_where
     loop
@@ -62,3 +63,4 @@ foreach(name IN LISTS examples)
     target_link_libraries(example_${name} PRIVATE cpp-lazy::cpp-lazy)
     target_compile_options(example_${name} PRIVATE -ftemplate-backtrace-limit=0)
 endforeach()
+target_compile_definitions(istream_lines PRIVATE LZ_CURRENT_WORKING_DIR="${CMAKE_CURRENT_LIST_DIR}")

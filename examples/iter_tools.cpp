@@ -9,7 +9,7 @@ int main() {
     // -------------------------------------- Lines---------------------------------------------------------------
     std::string text = "Hello\nWorld\n!";
     auto lines = lz::lines(text); // or: `text | lz::lines;`
-    for (const auto& line : lines) {
+    for (auto line : lines) {
         std::cout.write(line.data(), static_cast<std::streamsize>(line.size()));
         std::cout << '\n';
     }
@@ -21,7 +21,7 @@ int main() {
     lz::string_view text2 = "Hello\nWorld\n!";
     auto lines2 =
         lz::lines(text2); // or: `text | lz::lines;` Does not hold a reference to the original string, since it is a string_view
-    for (const auto& line : lines2) {
+    for (auto line : lines2) {
         std::cout.write(line.data(), static_cast<std::streamsize>(line.size()));
         std::cout << '\n';
     }
@@ -35,7 +35,7 @@ int main() {
     // ------------------------------------ Lines ---------------------------------------------------------------------
     std::string text = "Hello\nWorld\n!";
     auto lines = lz::lines(text); // or: `text | lz::lines;`
-    lz::for_each(lines, [](const lz::string_view& line) {
+    lz::for_each(lines, [](lz::string_view line) {
         std::cout.write(line.data(), static_cast<std::streamsize>(line.size()));
         std::cout << '\n';
     });
@@ -47,7 +47,7 @@ int main() {
     lz::string_view text2 = "Hello\nWorld\n!";
     auto lines2 =
         lz::lines(text2); // or: `text | lz::lines;` Does not hold a reference to the original string, since it is a string_view
-    lz::for_each(lines2, [](const lz::string_view& line) {
+    lz::for_each(lines2, [](lz::string_view line) {
         std::cout.write(line.data(), static_cast<std::streamsize>(line.size()));
         std::cout << '\n';
     });
@@ -70,7 +70,7 @@ int main() {
 
 #endif
 
-    for (const auto& f : floats) {
+    for (auto f : floats) {
         std::cout << f << ' ';
     }
     // 1.0 2.0 3.0 4.0 5.0
@@ -117,7 +117,7 @@ int main() {
 #else
     auto nths = lz::get_nths<0, 2>(three_tuple_vec2); // or: `three_tuple_vec2 | lz::get_nths<0, 2>;`
 #endif
-    for (const auto& tup : nths) {
+    for (std::tuple<int&, int&> tup : nths) {
         std::cout << '(' << std::get<0>(tup) << ", " << std::get<1>(tup) << ") ";
     }
     // (1, 3) (4, 6) (7, 9)
@@ -127,7 +127,7 @@ int main() {
     std::vector<int> vec = { 1, 2, 3, 4, 5 };
     auto fm = lz::filter_map(vec, [](int i) { return i % 2 == 0; }, [](int i) { return i * 2; });
     // or: `vec | lz::filter_map([](int i) { return i % 2 == 0; }, [](int i) { return i * 2; });`
-    for (const auto& f : fm) {
+    for (auto f : fm) {
         std::cout << f << ' ';
     }
     // 4 8
@@ -202,6 +202,7 @@ int main() {
     // ------------------------------------- pad ----------------------------------------------------------
     std::vector<int> pad_numbers = { 1, 2, 3 };
     auto padded = pad_numbers | lz::pad(0, 2); // {1, 2, 3, 0, 0} by value
+    // you can also use lz::pad(std::ref(pad_numbers), 0, 2) for reference
 
 #ifndef LZ_HAS_CXX_17
     lz::for_each(padded, [](int p) { std::cout << p << ' '; });

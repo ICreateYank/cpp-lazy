@@ -30,7 +30,7 @@ class zip_iterable : public lazy_view {
     template<class Iterable2, size_t... Is>
     static zip_iterable<remove_ref_t<Iterable2>, Iterables...>
     concat_iterables(Iterable2&& iterable2, zip_iterable<Iterables...> zipper, index_sequence<Is...>) {
-        return { std::forward<Iterable2>(iterable2), std::move(std::get<Is>(zipper._iterables))... };
+        return zip_iterable<remove_ref_t<Iterable2>, Iterables...>{ std::forward<Iterable2>(iterable2), std::move(std::get<Is>(zipper._iterables))... };
     }
 
 public:
@@ -61,7 +61,7 @@ public:
 #endif
 
     template<class... Is>
-    LZ_CONSTEXPR_CXX_14 zip_iterable(Is&&... iterables) : _iterables{ std::forward<Is>(iterables)... } {
+    explicit LZ_CONSTEXPR_CXX_14 zip_iterable(Is&&... iterables) : _iterables{ std::forward<Is>(iterables)... } {
     }
 
 #ifdef LZ_HAS_CONCEPTS

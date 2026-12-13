@@ -32,7 +32,7 @@ struct concatenate_adaptor {
      */
     template<class... Iterables>
     LZ_NODISCARD LZ_CONSTEXPR_CXX_14 concatenate_iterable<remove_ref_t<Iterables>...> operator()(Iterables&&... iterables) const {
-        return { std::forward<Iterables>(iterables)... };
+        return concatenate_iterable<remove_ref_t<Iterables>...>{ std::forward<Iterables>(iterables)... };
     }
 };
 } // namespace detail

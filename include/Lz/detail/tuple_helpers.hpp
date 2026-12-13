@@ -27,7 +27,7 @@ template<class Iterators>
 using first_it_t = typename first_it<Iterators>::type;
 
 template<class Tuple>
-struct tuple_size : std::tuple_size<Tuple> {};
+using tuple_size = std::tuple_size<Tuple>;
 
 // To prevent rvalue references from happening in a tuple, use canonicalize_reference
 template<class T, size_t... Is>

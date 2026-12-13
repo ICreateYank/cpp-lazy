@@ -3,7 +3,7 @@
 #include <cpp-lazy-ut-helper/pch.hpp>
 #include <doctest/doctest.h>
 
-TEST_CASE("maybe_owned basic tests") {
+TEST_CASE("maybe_owned") {
     SUBCASE("STD container") {
         std::vector<int> vec{ 1, 2, 3 };
         lz::maybe_owned<std::vector<int>> maybe_owned{ vec };
@@ -50,6 +50,21 @@ TEST_CASE("maybe_owned basic tests") {
         REQUIRE(&(*arr) == &(*maybe_owned.begin()));
         static_assert(std::is_same<decltype(maybe_owned), lz::detail::maybe_owned_impl<const volatile int[3], false>>::value,
                       "Should be by ref");
+    }
+
+    SUBCASE("Nested, copied") {
+        std::vector<int> vec = { 1, 2, 3 };
+        lz::copied<decltype(vec)> view{ std::move(vec) };
+        lz::copied<decltype(view)> view_view{ std::move(view) };
+        REQUIRE(vec.empty());
+        REQUIRE(view.size() == 0);
+    }
+
+    SUBCASE("Nested, reference") {
+        std::vector<int> vec = { 1, 2, 3 };
+        lz::maybe_owned<decltype(vec)> view{ vec };
+        lz::maybe_owned<decltype(view)> view_view{ view };
+        REQUIRE(&(*view_view.begin()) == &(*vec.begin()));
     }
 }
 

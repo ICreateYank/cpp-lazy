@@ -7,7 +7,7 @@
 
 // clang-format off
 
-#if defined(LZ_DEBUG_ASSERTIONS)
+#if !defined(NDEBUG)
   #define LZ_USE_DEBUG_ASSERTIONS
 #endif
 

@@ -58,6 +58,7 @@ export module lz;
 #include "Lz/inclusive_scan.hpp"
 #include "Lz/interleave.hpp"
 #include "Lz/intersection.hpp"
+#include "Lz/istream_lines.hpp"
 #include "Lz/iter_tools.hpp"
 #include "Lz/join_where.hpp"
 #include "Lz/loop.hpp"

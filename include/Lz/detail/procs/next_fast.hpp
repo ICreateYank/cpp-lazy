@@ -41,14 +41,13 @@ template<class I>
 
 template<class I>
 [[nodiscard]] constexpr iter_t<I> next_fast_safe(I&& iterable, const diff_iterable_t<I> n) {
-
     auto begin = iterable.begin();
     auto end = iterable.end();
 
     if constexpr (is_sized_v<I> && is_bidi_v<iter_t<I>> && !is_sentinel_v<iter_t<I>, sentinel_t<I>>) {
         const auto size = lz::ssize(iterable);
         if (n >= size) {
-            return end;
+            return { end };
         }
         return next_fast(std::forward<I>(iterable), n);
     }
@@ -56,7 +55,7 @@ template<class I>
         using diff_type_u = std::make_unsigned_t<diff_iterable_t<I>>;
         for (diff_type_u i = 0; i < static_cast<diff_type_u>(n) && begin != end; ++i, ++begin) {
         }
-        return begin;
+        return { begin };
     }
 }
 

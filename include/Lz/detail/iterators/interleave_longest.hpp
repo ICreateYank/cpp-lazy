@@ -42,6 +42,7 @@ class interleave_longest_iterator
                       iter_tuple_iter_cat_t<IterTuple>, interleave_longest_sentinel<STuple>> {
 
     using traits = std::iterator_traits<first_it_t<IterTuple>>;
+    using seq = make_index_sequence<tuple_size<IterTuple>::value>;
 
 public:
     using value_type = typename traits::value_type;
@@ -54,6 +55,7 @@ private:
     // Using uint_least8_t because generally the max number of function parameters is 256
     std::uint_least8_t _index{};
     STuple _sentinels{};
+    decltype(tuple_of<size_t>(seq{})) _sizes{};
 
 public:
 #ifdef LZ_HAS_CONCEPTS
